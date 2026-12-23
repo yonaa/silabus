@@ -1,5 +1,5 @@
 // JSDOM_PATH=/path/to/jsdom node smoke.js   (local only: no network, writes nothing)
-const { JSDOM, VirtualConsole } = require(process.env.JSDOM_PATH || 'jsdom'), html = require('fs').readFileSync(__dirname + '/index.html', 'utf8');
+const { JSDOM, VirtualConsole } = require(process.env.JSDOM_PATH || 'jsdom'), html = require('fs').readFileSync(__dirname + '/demo/index.html', 'utf8');
 const errs = [], vc = new VirtualConsole(); vc.on('jsdomError', e => { if (!/Not implemented/.test(e.message)) errs.push(e.message); });
 let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } }, wait = t => new Promise(r => setTimeout(r, t));
 const d = new JSDOM(html, { url: 'https://example.test/', runScripts: 'dangerously', virtualConsole: vc, beforeParse(w) { w.scrollTo = () => { }; w.structuredClone = o => JSON.parse(JSON.stringify(o)); w.matchMedia = () => ({ matches: false, addEventListener() { } }); w.HTMLDialogElement.prototype.showModal = function () { this.open = true; }; w.HTMLDialogElement.prototype.close = function () { this.open = false; }; } });

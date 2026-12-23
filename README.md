@@ -1,6 +1,8 @@
 # Silabus
 
-**Buka demo:** https://yonaa.github.io/silabus/
+Perkenalan: https://yonaa.github.io/silabus/
+
+Demo: https://yonaa.github.io/silabus/demo/
 
 Kurikulum pelatihan perusahaan, dari usulan sampai terbit. Gaya TB, gelap dan terang. Perusahaan, orang, kursus, dan angkanya fiktif.
 
@@ -12,4 +14,4 @@ Kurikulum pelatihan perusahaan, dari usulan sampai terbit. Gaya TB, gelap dan te
 - **Seleksi peserta:** berkas, nilai tes, wawancara, dan kuota.
 - **Batas demo:** tidak ada server atau login. Ganti orang hanya peragaan peran. Hari libur nasional belum dihitung.
 
-`./build.sh` menggabungkan `src/` menjadi `index.html`. Uji: `node smoke.js` dan `node smoke-density.js` (atur `JSDOM_PATH`).
+`./build.sh` menggabungkan `src/` menjadi `demo/index.html`. Uji: `node smoke.js` dan `node smoke-density.js` (atur `JSDOM_PATH`).
