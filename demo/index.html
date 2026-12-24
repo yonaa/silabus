@@ -314,7 +314,7 @@ const isWork = t => { const g = new Date(t).getDay(); return g && g !== 6 && !OF
 const steps = p => STEP.map((s, i) => i).filter(i => STEP[i][0] !== 'legal' || p.cert);
 const seedS = () => {
   const now = day0(), pg = id => PROG.find(p => p.id === id), D = DOCS.map(([pid, au, at, days, open, bud, why, ch], k) => {
-    const p = pg(pid), r = rnd(hashS(pid + 'x')), R = steps(p), cur = at === 8 ? 8 : at, ends = addWd(now, -days), who = i => ({ draf: au, tim: 'hs', bahasa: 'lm', kabag: DEPT[p.dep][1], keu: 'gw', legal: 'tr', sdm: 'ml', nomor: 'ws' })[STEP[i][0]];
+    const p = pg(pid), r = rnd(hashS(pid + 'x')), R = steps(p), cur = at === 8 ? 8 : at, ends = addWd(now, -days - !isWork(now)), who = i => ({ draf: au, tim: 'hs', bahasa: 'lm', kabag: DEPT[p.dep][1], keu: 'gw', legal: 'tr', sdm: 'ml', nomor: 'ws' })[STEP[i][0]];
     const H = []; let t = ends; [...R].reverse().filter(i => i < cur).forEach(i => { const n = Math.max(1, Math.round(STEP[i][2] * (STEP[i][0] === 'legal' ? 2 + r() : .6 + r() * .7))), a = addWd(t, -n), L = NOTE[STEP[i][0]]; H.unshift({ s: i, by: who(i), in: a, out: t, r: 'ok', note: L[r() * L.length | 0] }); t = a; });
     const v = (p.old.at(-1)?.[0] || 0) + 1, cont = { goal: p.goal, who: p.who, mat: structuredClone(ch ? ch(p.mat) : p.mat), how: 'Kelas singkat, praktik, lalu umpan balik dari pelatih.', eval: p.cert ? 'Ujian tertulis dan praktik. Nilai minimal 80 untuk sertifikat.' : 'Tugas praktik. Nilai minimal 70.' };
     if (pid === 'data') cont.mat = [['Istilah penting', 2], ['Membaca grafik', 0]];
