@@ -203,6 +203,8 @@ select{appearance:none;padding-right:34px!important;background-image:url("data:i
 .bare #side,.bare #top{display:none}.bare #app{display:block}
 .g td:last-child{white-space:nowrap}#rc td:last-child{white-space:normal}.cc .head{justify-content:flex-start;gap:12px}
 @media(max-width:800px){#side,#side #nav{flex-wrap:nowrap!important}#side #nav,#side .bt{flex:none;overflow:visible}#side #nav>a,.si{flex:none}}
+/* larger click and touch area, same look */
+.lk,.link,.ln{position:relative}.lk::after,.link::after,.ln::after{content:"";position:absolute;inset:-4px}@media(pointer:coarse){.lk::after,.link::after,.ln::after{inset:-10px -4px}}
 /* Libre Franklin (SIL OFL 1.1), Latin subset, embedded so exported HTML works offline */
 @font-face {
   font-family: 'Libre Franklin';
